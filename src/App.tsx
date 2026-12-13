@@ -131,7 +131,7 @@ export default function App() {
               <p className="section-lead">
                 Abra uma demonstração e tente <strong>pedir, agendar ou orçar</strong> de verdade.
                 Se o caminho travar em mais de dois ou três toques, ele não serve — e eu quero saber onde travou.
-                São dezesseis demonstrações públicas, com dados fictícios.
+                São dezoito demonstrações públicas, com dados fictícios.
               </p>
             </div>
 

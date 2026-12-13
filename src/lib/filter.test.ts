@@ -19,12 +19,12 @@ describe("normalize", () => {
 
 describe("filterProjects", () => {
   it("devolve todos os projetos sem filtro", () => {
-    expect(filterProjects(projects)).toHaveLength(16);
+    expect(filterProjects(projects)).toHaveLength(18);
   });
 
   it("filtra por segmento", () => {
     const food = filterProjects(projects, { segment: "Alimentação" });
-    expect(food).toHaveLength(6);
+    expect(food).toHaveLength(7);
     expect(food.every((project) => project.segment === "Alimentação")).toBe(true);
 
     const institutional = filterProjects(projects, { segment: "Institucional" });
@@ -70,7 +70,7 @@ describe("filterProjects", () => {
   });
 
   it("ignora busca em branco", () => {
-    expect(filterProjects(projects, { query: "   " })).toHaveLength(16);
+    expect(filterProjects(projects, { query: "   " })).toHaveLength(18);
   });
 });
 
@@ -85,9 +85,9 @@ describe("projects", () => {
 
 describe("countBySegment", () => {
   it("conta o total e cada segmento", () => {
-    expect(countBySegment(projects, "Todos")).toBe(16);
-    expect(countBySegment(projects, "Alimentação")).toBe(6);
-    expect(countBySegment(projects, "Comércio")).toBe(4);
+    expect(countBySegment(projects, "Todos")).toBe(18);
+    expect(countBySegment(projects, "Alimentação")).toBe(7);
+    expect(countBySegment(projects, "Comércio")).toBe(5);
     expect(countBySegment(projects, "Serviços")).toBe(5);
     expect(countBySegment(projects, "Institucional")).toBe(1);
   });
