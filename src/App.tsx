@@ -51,15 +51,16 @@ export default function App() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <p className="eyebrow">Sites e sistemas para pequenos negócios</p>
+              <p className="hero-place">Junqueirópolis · Nova Alta Paulista</p>
               <h1 className="hero-title" id="hero-title">
-                O cliente chega.
+                Seu cliente pede.
                 <br />
-                <em>A operação acompanha.</em>
+                <em>Você recebe pronto.</em>
               </h1>
               <p className="hero-lead">
-                Dezesseis demonstrações funcionais de catálogo, pedido, agenda, portal e
-                painel. Cada uma resolve um gargalo concreto de quem vende todos os dias.
+                Sites para pequenos negócios onde o pedido, a reserva e o orçamento chegam
+                organizados no seu WhatsApp — <strong>em dois toques, sem cadastro para o cliente</strong>.
+                Não admire o portfólio: abra uma demonstração e tente pedir como se fosse cliente.
               </p>
               <div className="hero-actions">
                 <a
@@ -68,62 +69,55 @@ export default function App() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Quero um site para meu negócio
+                  Quero um site assim
                 </a>
                 <a className="button button-ghost" href="#projetos">
-                  Ver os projetos
-                </a>
-                <a
-                  className="button button-ghost"
-                  href="https://github.com/omurilomota"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Código no GitHub
+                  Testar as demonstrações
                 </a>
               </div>
-            </div>
-
-            <aside className="hero-note" aria-label="Sobre esta coleção">
-              <p className="hero-quote">
-                “Não é só um site bonito. É o pedido chegando organizado, o orçamento com
-                prazo e o painel mostrando o que aconteceu.”
+              <p className="hero-proof">
+                Na prática: negociar um carro em <strong>1 toque</strong> (Autovia) · pedir pão
+                quente no caminho (Pão na Chapa) · agendar o corte sem telefonema (SMC Hair).
               </p>
-              <dl className="hero-facts">
-                <div>
-                  <dt>Feito para</dt>
-                  <dd>Negócios de bairro e operações enxutas</dd>
-                </div>
-                <div>
-                  <dt>Stack</dt>
-                  <dd>React, Next.js, PostgreSQL e Tailwind</dd>
-                </div>
-                <div>
-                  <dt>Status</dt>
-                  <dd>Demonstrações públicas com dados fictícios</dd>
-                </div>
-              </dl>
-            </aside>
-          </div>
-        </section>
+            </div>
 
-        <section className="stats" aria-label="Números do portfólio">
-          <div className="container stats-grid">
-            <div className="stat">
-              <strong>16</strong>
-              <span>projetos publicados</span>
-            </div>
-            <div className="stat">
-              <strong>10</strong>
-              <span>com banco de dados</span>
-            </div>
-            <div className="stat">
-              <strong>4</strong>
-              <span>segmentos atendidos</span>
-            </div>
-            <div className="stat">
-              <strong>100%</strong>
-              <span>responsivo</span>
+            <div className="hero-collage" aria-label="Telas reais das demonstrações">
+              <a
+                className="collage-card collage-main"
+                href="https://pao-na-chapa.vercel.app"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <img
+                  src="/screens/pao-na-chapa.jpg"
+                  alt="Loja da Padaria Pão na Chapa aberta na tela inicial"
+                />
+                <span>Padaria — pedir em 2 toques</span>
+              </a>
+              <a
+                className="collage-card collage-second"
+                href="https://autovia-veiculos.vercel.app"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <img
+                  src="/screens/autovia-veiculos.jpg"
+                  alt="Vitrine de veículos da Autovia com estoque e financiamento"
+                />
+                <span>Veículos — negociar em 1 toque</span>
+              </a>
+              <a
+                className="collage-card collage-third"
+                href="https://smc-hair-studio.vercel.app"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <img
+                  src="/screens/smc-hair-studio.jpg"
+                  alt="Site da SMC Hair Studio com botão de agendamento"
+                />
+                <span>Barbearia — agendar sem telefonema</span>
+              </a>
             </div>
           </div>
         </section>
@@ -131,13 +125,13 @@ export default function App() {
         <section className="section" id="projetos" aria-labelledby="projects-title">
           <div className="container">
             <div className="section-head">
-              <p className="section-kicker">A coleção</p>
               <h2 className="section-title" id="projects-title">
-                Um projeto para cada gargalo.
+                Teste como cliente, não como quem admira portfólio.
               </h2>
               <p className="section-lead">
-                Comece pelo segmento do cliente ou busque pelo problema: pedido, agenda,
-                orçamento, portal, fidelidade. Todas as demonstrações estão no ar.
+                Abra uma demonstração e tente <strong>pedir, agendar ou orçar</strong> de verdade.
+                Se o caminho travar em mais de dois ou três toques, ele não serve — e eu quero saber onde travou.
+                São dezesseis demonstrações públicas, com dados fictícios.
               </p>
             </div>
 
@@ -206,41 +200,28 @@ export default function App() {
         <section className="section process" id="processo" aria-labelledby="process-title">
           <div className="container">
             <div className="section-head">
-              <p className="section-kicker">Como trabalho</p>
               <h2 className="section-title" id="process-title">
-                Primeiro o processo. Depois a tela.
+                Como eu trabalho, sem rodeio.
               </h2>
-              <p className="section-lead">
-                A demonstração serve para conversar sobre o dia a dia do negócio, não para
-                desfilar tecnologia. O site é consequência do que o cliente precisa resolver.
-              </p>
             </div>
 
-            <div className="process-grid">
-              <article className="process-step">
-                <span className="process-number">01</span>
-                <h3>Diagnóstico</h3>
-                <p>
-                  Entender como o cliente encontra o negócio, como o pedido chega e onde a
-                  operação trava. Sem proposta antes disso.
-                </p>
-              </article>
-              <article className="process-step">
-                <span className="process-number">02</span>
-                <h3>Demonstração</h3>
-                <p>
-                  Mostrar a vitrine, executar uma ação real e abrir o painel. O cliente vê o
-                  caminho completo, do interesse ao resultado.
-                </p>
-              </article>
-              <article className="process-step">
-                <span className="process-number">03</span>
-                <h3>Implantação</h3>
-                <p>
-                  Trocar os dados fictícios pelos reais, configurar domínio, treinar quem
-                  atualiza e acompanhar o primeiro ciclo.
-                </p>
-              </article>
+            <div className="process-prose">
+              <p>
+                <strong>Primeiro, o gargalo.</strong> Como o seu cliente encontra você hoje? O pedido
+                chega onde — no caderno, na memória, no telefone de todo mundo? Onde a operação
+                engasga: fila, telefonema, retrabalho? Sem entender isso, não monto proposta.
+              </p>
+              <p>
+                <strong>Depois, você testa uma demonstração clicável</strong> com a cara do seu tipo de
+                negócio, executando a ação principal até o fim: pedir em dois toques, agendar um
+                horário, pedir um orçamento com medida. Aí abrimos o painel e você vê o outro lado —
+                o pedido chegando organizado.
+              </p>
+              <p>
+                <strong>Implantar é trocar o fictício pelo real:</strong> nome, cardápio, fotos e
+                WhatsApp verdadeiros, domínio configurado, quem atualiza treinado e o primeiro ciclo
+                acompanhado. Demonstração pública usa dados inventados de propósito; no seu site, só entra dado seu.
+              </p>
             </div>
           </div>
         </section>
