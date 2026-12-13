@@ -62,7 +62,15 @@ export default function App() {
                 painel. Cada uma resolve um gargalo concreto de quem vende todos os dias.
               </p>
               <div className="hero-actions">
-                <a className="button button-primary" href="#projetos">
+                <a
+                  className="button button-primary"
+                  href="https://wa.me/5518998133524?text=Ol%C3%A1%20Murilo!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20saber%20como%20funciona%20um%20site%20para%20o%20meu%20neg%C3%B3cio."
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Quero um site para meu negócio
+                </a>
+                <a className="button button-ghost" href="#projetos">
                   Ver os projetos
                 </a>
                 <a

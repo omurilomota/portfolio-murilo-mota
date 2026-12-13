@@ -9,6 +9,7 @@ Hub público com dezesseis demonstrações de sites e sistemas para pequenos neg
 ## O que tem
 
 - Grade com os 16 projetos, segmento, stack e destaques de cada solução.
+- Cartão com print da tela inicial da demonstração; o que resolve para o cliente aparece antes da tecnologia, em bloco separado.
 - Busca por nome, segmento, tecnologia ou problema resolvido.
 - Filtro por segmento: alimentação, comércio, serviços e institucional.
 - Links diretos para a demonstração publicada e para o código no GitHub.

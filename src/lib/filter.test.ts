@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { projects } from "@/data/projects";
 import {
@@ -69,6 +71,15 @@ describe("filterProjects", () => {
 
   it("ignora busca em branco", () => {
     expect(filterProjects(projects, { query: "   " })).toHaveLength(16);
+  });
+});
+
+describe("projects", () => {
+  it("todo projeto tem print da demonstração em public/screens", () => {
+    for (const project of projects) {
+      const file = join(process.cwd(), "public", project.image);
+      expect(existsSync(file), project.image).toBe(true);
+    }
   });
 });
 

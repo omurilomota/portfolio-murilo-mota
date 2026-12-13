@@ -25,6 +25,22 @@ export function ProjectCard({ project }: { project: Project }) {
 
   return (
     <article className="project-card" style={style}>
+      <a
+        className="project-screen"
+        href={project.demoUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`Abrir demonstração de ${project.name}`}
+      >
+        <img
+          src={project.image}
+          alt={`Tela inicial do site ${project.name}`}
+          loading="lazy"
+          width="960"
+          height="600"
+        />
+      </a>
+
       <div className="project-top">
         <span className="project-index">{project.index}</span>
         <span className="project-segment">{project.segment}</span>
@@ -33,17 +49,20 @@ export function ProjectCard({ project }: { project: Project }) {
       <h3 className="project-name">{project.name}</h3>
       <p className="project-summary">{project.summary}</p>
 
-      <ul className="project-highlights" aria-label={`Destaques de ${project.name}`}>
+      <ul className="project-benefits" aria-label={`O que resolve em ${project.name}`}>
         {project.highlights.map((highlight) => (
           <li key={highlight}>{highlight}</li>
         ))}
       </ul>
 
-      <ul className="project-stack" aria-label={`Tecnologias de ${project.name}`}>
-        {project.stack.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
+      <div className="project-tech">
+        <span className="project-tech-label">Tecnologia para quem é da área</span>
+        <ul className="project-stack" aria-label={`Tecnologias de ${project.name}`}>
+          {project.stack.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
 
       <div className="project-links">
         <a

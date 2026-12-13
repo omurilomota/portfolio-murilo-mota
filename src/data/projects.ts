@@ -11,6 +11,7 @@ export type Project = {
   demoUrl: string;
   repoUrl: string;
   accent: string;
+  image: string;
 };
 
 export const SEGMENTS: Segment[] = ["Alimentação", "Comércio", "Serviços", "Institucional"];
@@ -27,6 +28,7 @@ export const projects: Project[] = [
     demoUrl: "https://autovia-veiculos.vercel.app",
     repoUrl: "https://github.com/omurilomota/autovia-veiculos",
     accent: "#1f4e79",
+    image: "/screens/autovia-veiculos.jpg",
   },
   {
     id: "emporio-paulista",
@@ -39,6 +41,7 @@ export const projects: Project[] = [
     demoUrl: "https://emporio-paulista.vercel.app",
     repoUrl: "https://github.com/omurilomota/emporio-paulista",
     accent: "#8a3b2e",
+    image: "/screens/emporio-paulista.jpg",
   },
   {
     id: "fastburger",
@@ -51,6 +54,7 @@ export const projects: Project[] = [
     demoUrl: "https://fastburger-muriloinc.vercel.app",
     repoUrl: "https://github.com/omurilomota/fastburger",
     accent: "#d34a24",
+    image: "/screens/fastburger.jpg",
   },
   {
     id: "goldoni-contadores",
@@ -63,6 +67,7 @@ export const projects: Project[] = [
     demoUrl: "https://goldoni-contadores.vercel.app",
     repoUrl: "https://github.com/omurilomota/goldoni-contadores",
     accent: "#1e5a4a",
+    image: "/screens/goldoni-contadores.jpg",
   },
   {
     id: "ikeda-distribuidora",
@@ -75,6 +80,7 @@ export const projects: Project[] = [
     demoUrl: "https://ikeda-distribuidora.vercel.app",
     repoUrl: "https://github.com/omurilomota/ikeda-distribuidora",
     accent: "#b3261e",
+    image: "/screens/ikeda-distribuidora.jpg",
   },
   {
     id: "pao-na-chapa",
@@ -87,6 +93,7 @@ export const projects: Project[] = [
     demoUrl: "https://pao-na-chapa.vercel.app",
     repoUrl: "https://github.com/omurilomota/pao-na-chapa",
     accent: "#c47a2c",
+    image: "/screens/pao-na-chapa.jpg",
   },
   {
     id: "possatao-lanches",
@@ -99,6 +106,7 @@ export const projects: Project[] = [
     demoUrl: "https://possatao-lanches.vercel.app",
     repoUrl: "https://github.com/omurilomota/possatao-lanches",
     accent: "#7a2e1f",
+    image: "/screens/possatao-lanches.jpg",
   },
   {
     id: "rango-delivery",
@@ -111,6 +119,7 @@ export const projects: Project[] = [
     demoUrl: "https://rango-delivery-muriloinc.vercel.app",
     repoUrl: "https://github.com/omurilomota/rango-delivery",
     accent: "#b23a2a",
+    image: "/screens/rango-delivery.jpg",
   },
   {
     id: "real-moveis-eletro",
@@ -123,6 +132,7 @@ export const projects: Project[] = [
     demoUrl: "https://real-moveis-eletro.vercel.app",
     repoUrl: "https://github.com/omurilomota/real-moveis-eletro",
     accent: "#2f4858",
+    image: "/screens/real-moveis-eletro.jpg",
   },
   {
     id: "serralheria-ribeiro",
@@ -135,6 +145,7 @@ export const projects: Project[] = [
     demoUrl: "https://serralheria-ribeiro-web-project.vercel.app",
     repoUrl: "https://github.com/omurilomota/serralheria-ribeiro",
     accent: "#4a4a4a",
+    image: "/screens/serralheria-ribeiro.jpg",
   },
   {
     id: "paroquia-santo-antonio",
@@ -147,6 +158,7 @@ export const projects: Project[] = [
     demoUrl: "https://paroquia-santo-antonio-muriloinc.vercel.app",
     repoUrl: "https://github.com/omurilomota/paroquia-santo-antonio",
     accent: "#2d5a3d",
+    image: "/screens/paroquia-santo-antonio.jpg",
   },
   {
     id: "smc-hair-studio",
@@ -159,6 +171,7 @@ export const projects: Project[] = [
     demoUrl: "https://smc-hair-studio.vercel.app",
     repoUrl: "https://github.com/omurilomota/smc-hair-studio",
     accent: "#1c1c1c",
+    image: "/screens/smc-hair-studio.jpg",
   },
   {
     id: "casa-das-portas",
@@ -171,6 +184,7 @@ export const projects: Project[] = [
     demoUrl: "https://casa-das-portas.vercel.app",
     repoUrl: "https://github.com/omurilomota/casa-das-portas",
     accent: "#7a5230",
+    image: "/screens/casa-das-portas.jpg",
   },
   {
     id: "classe-a-contabilidade",
@@ -183,6 +197,7 @@ export const projects: Project[] = [
     demoUrl: "https://classe-a-contabilidade.vercel.app",
     repoUrl: "https://github.com/omurilomota/classe-a-contabilidade",
     accent: "#1f3a5f",
+    image: "/screens/classe-a-contabilidade.jpg",
   },
   {
     id: "colina-lanches",
@@ -195,6 +210,7 @@ export const projects: Project[] = [
     demoUrl: "https://colina-lanches.vercel.app",
     repoUrl: "https://github.com/omurilomota/colina-lanches",
     accent: "#8d2d20",
+    image: "/screens/colina-lanches.jpg",
   },
   {
     id: "petshop-chic",
@@ -207,5 +223,6 @@ export const projects: Project[] = [
     demoUrl: "https://petshop-chic.vercel.app",
     repoUrl: "https://github.com/omurilomota/petshop-chic",
     accent: "#c25a7a",
+    image: "/screens/petshop-chic.jpg",
   },
 ];
