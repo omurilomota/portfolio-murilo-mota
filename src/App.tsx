@@ -1,6 +1,15 @@
 import { useMemo, useState } from "react";
 import { ProjectCard } from "@/components/ProjectCard";
-import { projects, SEGMENTS } from "@/data/projects";
+import {
+  ContactSection,
+  FaqSection,
+  PricingSection,
+  ProcessSection,
+  SolutionsSection,
+} from "@/components/CommercialSections";
+import { ArrowRight, ArrowUpRight, WhatsAppIcon } from "@/components/Icons";
+import { projects, SEGMENTS, type Project } from "@/data/projects";
+import { CONTACT, GENERAL_WHATSAPP_MESSAGE, whatsappUrl } from "@/data/commercial";
 import {
   countBySegment,
   filterProjects,
@@ -9,6 +18,10 @@ import {
 } from "@/lib/filter";
 
 const FILTERS: SegmentFilter[] = ["Todos", ...SEGMENTS];
+const HERO_PROJECT_IDS = ["pao-na-chapa", "autovia-veiculos", "smc-hair-studio"];
+const heroProjects = HERO_PROJECT_IDS.map((id) =>
+  projects.find((project) => project.id === id),
+).filter((project): project is Project => project !== undefined);
 
 export default function App() {
   const [query, setQuery] = useState("");
@@ -21,8 +34,8 @@ export default function App() {
 
   return (
     <div className="site-shell" id="top">
-      <a className="skip-link" href="#projetos">
-        Pular para os projetos
+      <a className="skip-link" href="#conteudo">
+        Pular para o conteúdo
       </a>
 
       <header className="site-header">
@@ -33,105 +46,130 @@ export default function App() {
             </span>
             <span className="brand-text">
               <strong>Murilo Mota</strong>
-              <small>portfólio · 2026</small>
+              <small>soluções digitais</small>
             </span>
           </a>
 
           <nav className="site-nav" aria-label="Navegação principal">
-            <a href="#projetos">Projetos</a>
-            <a href="#processo">Como trabalho</a>
-            <a href="https://github.com/omurilomota" target="_blank" rel="noreferrer">
-              GitHub <span aria-hidden="true">↗</span>
-            </a>
+            <a href="#solucoes">Soluções</a>
+            <a href="#projetos">Demonstrações</a>
+            <a href="#precos">Preços</a>
+            <a href="#processo">Como funciona</a>
           </nav>
+
+          <a
+            className="header-cta"
+            href={whatsappUrl(GENERAL_WHATSAPP_MESSAGE)}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Falar com Murilo Mota no WhatsApp"
+          >
+            <WhatsAppIcon />
+            <span>WhatsApp</span>
+          </a>
         </div>
       </header>
 
-      <main>
+      <main id="conteudo" tabIndex={-1}>
         <section className="hero" aria-labelledby="hero-title">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <p className="hero-place">Junqueirópolis · Nova Alta Paulista</p>
+              <p className="hero-place">
+                <span className="hero-place-dot" aria-hidden="true" />
+                {CONTACT.location}
+              </p>
               <h1 className="hero-title" id="hero-title">
-                Seu cliente pede.
-                <br />
-                <em>Você recebe pronto.</em>
+                Seu negócio merece uma <em>presença digital</em> que trabalha por você.
               </h1>
               <p className="hero-lead">
-                Sites para pequenos negócios onde o pedido, a reserva e o orçamento chegam
-                organizados no seu WhatsApp — <strong>em dois toques, sem cadastro para o cliente</strong>.
-                Não admire o portfólio: abra uma demonstração e tente pedir como se fosse cliente.
+                Desenvolvemos <strong>sites, catálogos digitais e sistemas</strong> para pequenos
+                negócios da Nova Alta Paulista. A presença digital apresenta o que seu negócio faz e organiza o que
+                precisa acontecer depois do primeiro contato.
               </p>
               <div className="hero-actions">
+                <a className="button button-primary" href="#solucoes">
+                  Conhecer nossas soluções
+                  <ArrowRight />
+                </a>
                 <a
-                  className="button button-primary"
-                  href="https://wa.me/5518998133524?text=Ol%C3%A1%20Murilo!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20saber%20como%20funciona%20um%20site%20para%20o%20meu%20neg%C3%B3cio."
+                  className="button button-whatsapp"
+                  href={whatsappUrl(GENERAL_WHATSAPP_MESSAGE)}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Quero um site assim
-                </a>
-                <a className="button button-ghost" href="#projetos">
-                  Testar as demonstrações
+                  <WhatsAppIcon />
+                  Solicitar um orçamento pelo WhatsApp
                 </a>
               </div>
-              <p className="hero-proof">
-                Na prática: negociar um carro em <strong>1 toque</strong> (Autovia) · pedir pão
-                quente no caminho (Pão na Chapa) · agendar o corte sem telefonema (SMC Hair).
-              </p>
+              <div className="hero-meta" role="group" aria-label="Resumo do site">
+                <span>
+                  <strong>{projects.length}</strong> projetos para experimentar
+                </span>
+                <span>
+                  <strong>Preços iniciais</strong> visíveis desde o início
+                </span>
+              </div>
             </div>
 
-            <div className="hero-collage" aria-label="Telas reais das demonstrações">
-              <a
-                className="collage-card collage-main"
-                href="https://pao-na-chapa.vercel.app"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <img
-                  src="/screens/pao-na-chapa.jpg"
-                  alt="Loja da Padaria Pão na Chapa aberta na tela inicial"
-                />
-                <span>Padaria — pedir em 2 toques</span>
-              </a>
-              <a
-                className="collage-card collage-second"
-                href="https://autovia-veiculos.vercel.app"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <img
-                  src="/screens/autovia-veiculos.jpg"
-                  alt="Vitrine de veículos da Autovia com estoque e financiamento"
-                />
-                <span>Veículos — negociar em 1 toque</span>
-              </a>
-              <a
-                className="collage-card collage-third"
-                href="https://smc-hair-studio.vercel.app"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <img
-                  src="/screens/smc-hair-studio.jpg"
-                  alt="Site da SMC Hair Studio com botão de agendamento"
-                />
-                <span>Barbearia — agendar sem telefonema</span>
-              </a>
+            <div className="hero-showcase">
+              <div className="showcase-heading">
+                <span>Exemplos para experimentar</span>
+                <span>{projects.length} projetos</span>
+              </div>
+              <div className="showcase-grid">
+                {heroProjects.map((project, index) => (
+                  <a
+                    className={`hero-shot hero-shot-${index + 1}`}
+                    key={project.id}
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Experimentar a demonstração ${project.name}`}
+                  >
+                    <img
+                      src={project.image}
+                      alt={`Captura da tela inicial da demonstração ${project.name}`}
+                      loading={index === 0 ? "eager" : "lazy"}
+                      fetchPriority={index === 0 ? "high" : "auto"}
+                      decoding="async"
+                      width="960"
+                      height="600"
+                    />
+                    <span className="hero-shot-caption">
+                      <strong>{project.name}</strong>
+                      <small>{project.segment}</small>
+                    </span>
+                  </a>
+                ))}
+              </div>
+              <p className="showcase-note">Capturas reais dos projetos · dados fictícios</p>
             </div>
           </div>
         </section>
 
-        <section className="section" id="projetos" aria-labelledby="projects-title">
+        <SolutionsSection />
+
+        <section className="section demos" id="projetos" aria-labelledby="projects-title">
           <div className="container">
-            <div className="section-head">
-              <h2 className="section-title" id="projects-title">
-                Teste como cliente, não como quem admira portfólio.
-              </h2>
+            <div className="section-head section-head-wide">
+              <div>
+                <p className="section-kicker">02 / Demonstrações</p>
+                <h2 className="section-title" id="projects-title">
+                  Veja como cada solução funciona.
+                </h2>
+              </div>
               <p className="section-lead">
-                Abra uma demonstração e tente <strong>pedir, agendar ou orçar</strong> de verdade.
-                Se o caminho travar em mais de dois ou três toques, ele não serve — e eu quero saber onde travou.
-                São dezoito demonstrações públicas, com dados fictícios.
+                Filtre por segmento, busque um problema ou abra um projeto para testar o fluxo como
+                cliente. As capturas mostram o ponto de partida de cada demonstração.
+              </p>
+            </div>
+
+            <div className="demo-notice" role="note">
+              <strong>Estes são projetos demonstrativos, não clientes em produção.</strong>
+              <p>
+                Contatos, documentos, produtos, preços e dados de clientes são fictícios ou de
+                referência. Alguns envios são simulados ou ficam apenas no navegador; cada card traz
+                uma nota quando necessário.
               </p>
             </div>
 
@@ -143,7 +181,7 @@ export default function App() {
                   type="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Nome, segmento ou tecnologia"
+                  placeholder="Nome, problema, segmento ou tecnologia"
                   autoComplete="off"
                 />
               </div>
@@ -197,34 +235,10 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section process" id="processo" aria-labelledby="process-title">
-          <div className="container">
-            <div className="section-head">
-              <h2 className="section-title" id="process-title">
-                Como eu trabalho, sem rodeio.
-              </h2>
-            </div>
-
-            <div className="process-prose">
-              <p>
-                <strong>Primeiro, o gargalo.</strong> Como o seu cliente encontra você hoje? O pedido
-                chega onde — no caderno, na memória, no telefone de todo mundo? Onde a operação
-                engasga: fila, telefonema, retrabalho? Sem entender isso, não monto proposta.
-              </p>
-              <p>
-                <strong>Depois, você testa uma demonstração clicável</strong> com a cara do seu tipo de
-                negócio, executando a ação principal até o fim: pedir em dois toques, agendar um
-                horário, pedir um orçamento com medida. Aí abrimos o painel e você vê o outro lado —
-                o pedido chegando organizado.
-              </p>
-              <p>
-                <strong>Implantar é trocar o fictício pelo real:</strong> nome, cardápio, fotos e
-                WhatsApp verdadeiros, domínio configurado, quem atualiza treinado e o primeiro ciclo
-                acompanhado. Demonstração pública usa dados inventados de propósito; no seu site, só entra dado seu.
-              </p>
-            </div>
-          </div>
-        </section>
+        <PricingSection />
+        <ProcessSection />
+        <FaqSection />
+        <ContactSection />
       </main>
 
       <footer className="site-footer">
@@ -232,35 +246,40 @@ export default function App() {
           <div>
             <p className="footer-brand">Murilo Mota</p>
             <p className="footer-copy">
-              Sites e sistemas que organizam a venda, o atendimento e a operação de pequenos
+              Sites, catálogos e sistemas para organizar a presença digital e a operação de pequenos
               negócios.
             </p>
           </div>
           <div>
-            <p className="footer-label">Código</p>
-            <a href="https://github.com/omurilomota" target="_blank" rel="noreferrer">
-              github.com/omurilomota
-            </a>
+            <p className="footer-label">Navegue</p>
+            <div className="footer-links">
+              <a href="#solucoes">Soluções</a>
+              <a href="#projetos">Demonstrações</a>
+              <a href="#precos">Preços</a>
+              <a href="#faq">Perguntas frequentes</a>
+            </div>
           </div>
           <div>
             <p className="footer-label">Aviso</p>
             <p className="footer-copy">
-              Todas as demonstrações usam contatos e dados fictícios. Nenhum pedido,
-              mensagem ou formulário é enviado a um canal real.
+              Os projetos são exemplos com dados fictícios ou de referência. Nenhum deles deve ser tratado como
+              sistema em produção sem revisar autenticação, permissões, backups e LGPD.
             </p>
           </div>
         </div>
         <div className="container footer-bottom">
           <span>© 2026 Murilo Mota</span>
-          <span>React 19 · Vite 7 · Tailwind CSS 4</span>
+          <a href={CONTACT.githubUrl} target="_blank" rel="noreferrer">
+            GitHub <ArrowUpRight />
+          </a>
           <a
-            href="https://wa.me/5518998133524"
+            href={whatsappUrl(GENERAL_WHATSAPP_MESSAGE)}
             target="_blank"
             rel="noreferrer"
             aria-label="Falar com Murilo Mota no WhatsApp"
             className="footer-credit"
           >
-            Desenvolvido por Murilo Mota · 55 (18) 99813-3524
+            WhatsApp · {CONTACT.whatsappDisplay}
           </a>
         </div>
       </footer>
