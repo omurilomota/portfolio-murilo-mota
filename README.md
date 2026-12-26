@@ -1,19 +1,21 @@
 # Portfólio Murilo Mota
 
-Hub público com dezoito demonstrações de sites e sistemas para pequenos negócios. Cada projeto tem uma dor concreta: ser encontrado, receber pedido, organizar agenda, acompanhar orçamento ou dar autonomia para a operação.
+Site comercial e hub público com dezoito demonstrações de sites e sistemas para pequenos negócios da Nova Alta Paulista. A página apresenta soluções, permite experimentar projetos, mostra preços iniciais e direciona o contato para o WhatsApp.
 
 [**Ver demonstração**](https://portfolio-murilo-mota.vercel.app) · React 19 · Vite 7 · TypeScript · Tailwind CSS 4
 
-> **Demonstração pública.** Os sites apresentados usam contatos, documentos e dados de clientes fictícios. Nenhum pedido, mensagem ou formulário é enviado a um canal real.
+> **Demonstrações públicas.** Os projetos usam dados fictícios ou de referência. Alguns fluxos são simulados ou usam armazenamento local; cada card sinaliza os casos importantes. Nenhum projeto deve ser tratado como sistema em produção sem revisar autenticação, permissões, backups, segurança e LGPD.
 
 ## O que tem
 
-- Grade com os 18 projetos, segmento, stack e destaques de cada solução.
-- Cartão com print da tela inicial da demonstração; o que resolve para o cliente aparece antes da tecnologia, em bloco separado.
-- Busca por nome, segmento, tecnologia ou problema resolvido.
-- Filtro por segmento: alimentação, comércio, serviços e institucional.
-- Links diretos para a demonstração publicada e para o código no GitHub.
-- Layout responsivo, navegação por teclado e contraste alto.
+- Hero com apresentação objetiva dos serviços e CTAs para soluções e WhatsApp.
+- Três categorias de solução: presença digital, vendas digitais e automação.
+- Grade com os 18 projetos, segmento, problema resolvido, funcionalidades, capturas e links.
+- Busca sem acento e filtro por segmento: alimentação, comércio, serviços e institucional.
+- Planos com implantação e mensalidade, incluindo escopo inicial, suporte e serviços adicionais.
+- Processo de implantação em cinco etapas e perguntas frequentes com condições conservadoras.
+- Contato pelo WhatsApp já configurado, com mensagens pré-preenchidas por solução ou plano.
+- Metadados SEO e Open Graph, layout responsivo, navegação por teclado e estados de foco visíveis.
 
 ## Projetos
 
@@ -38,6 +40,20 @@ Hub público com dezoito demonstrações de sites e sistemas para pequenos negó
 | Ponto do Almoço | Alimentação | https://ponto-do-almoco.vercel.app |
 | AgroVale Rações | Comércio | https://agrovale-racoes.vercel.app |
 
+## Estrutura
+
+| Caminho | Responsabilidade |
+| --- | --- |
+| `src/data/projects.ts` | Fonte única dos 18 projetos, problemas, funcionalidades, links e avisos de demonstração |
+| `src/data/commercial.ts` | Contato, planos, preços, processo, FAQs e mensagens do WhatsApp |
+| `src/lib/filter.ts` | Busca sem acento, filtro por segmento e contagens |
+| `src/components/ProjectCard.tsx` | Cartão de projeto com captura, problema, funcionalidades e links |
+| `src/components/CommercialSections.tsx` | Seções comerciais, preços, processo, FAQs e contato |
+| `src/App.tsx` | Cabeçalho, hero, grade filtrável e estrutura da página |
+| `src/index.css` | Tokens visuais, identidade editorial e responsividade |
+
+Os valores dos planos e o número do WhatsApp devem ser alterados somente em `src/data/commercial.ts`.
+
 ## Comandos
 
 ```bash
@@ -49,16 +65,6 @@ npm run build
 ```
 
 `npm run dev` abre em `http://localhost:5173`.
-
-## Estrutura
-
-| Caminho | Responsabilidade |
-| --- | --- |
-| `src/data/projects.ts` | Fonte única dos 18 projetos, links e textos |
-| `src/lib/filter.ts` | Busca, filtro por segmento e contagens |
-| `src/components/ProjectCard.tsx` | Cartão de projeto |
-| `src/App.tsx` | Página, hero, filtros e processo |
-| `src/index.css` | Tokens visuais e layout responsivo |
 
 ## Deploy
 

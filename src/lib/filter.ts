@@ -13,7 +13,7 @@ export function normalize(value: string): string {
 
 /**
  * Filtra por segmento e por busca livre.
- * A busca cobre nome, resumo, segmento, stack e destaques.
+ * A busca cobre nome, resumo, problema, segmento, stack e destaques.
  * Vários termos funcionam como "E": todos precisam aparecer.
  */
 export function filterProjects(
@@ -32,7 +32,9 @@ export function filterProjects(
       [
         project.name,
         project.summary,
+        project.problem,
         project.segment,
+        ...(project.demoNote ? [project.demoNote] : []),
         ...project.highlights,
         ...project.stack,
       ].join(" "),

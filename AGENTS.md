@@ -2,7 +2,7 @@
 
 ## Contexto
 
-Hub público que reúne dezesseis demonstrações de sites e sistemas para pequenos negócios. O hub é estático e não tem banco de dados. Os sites apresentados são demonstrações: contatos, documentos e dados de clientes são fictícios. Não trate nenhum deles como sistema de produção sem revisar autenticação, permissões, backups e LGPD.
+Site comercial e hub público que reúne dezoito demonstrações de sites e sistemas para pequenos negócios. O hub é estático e não tem banco de dados. Os sites apresentados são demonstrações: contatos, documentos e dados de clientes são fictícios ou de referência. Não trate nenhum deles como sistema de produção sem revisar autenticação, permissões, backups e LGPD.
 
 ## Stack
 
@@ -27,10 +27,11 @@ Rode typecheck, testes e build antes de concluir qualquer alteração.
 
 | Caminho | Responsabilidade |
 | --- | --- |
-| `src/data/projects.ts` | Fonte única dos projetos, links, segmentos e destaques |
+| `src/data/projects.ts` | Fonte única dos projetos, links, segmentos, problemas e destaques |
+| `src/data/commercial.ts` | Contato, planos, preços, processo, FAQs e WhatsApp |
 | `src/lib/filter.ts` | Busca sem acento, filtro por segmento e contagens |
-| `src/components/` | Cartões e componentes de apresentação |
-| `src/App.tsx` | Estrutura da página e estado dos filtros |
+| `src/components/` | Cartões e seções comerciais de apresentação |
+| `src/App.tsx` | Estrutura da página, hero e estado dos filtros |
 | `src/index.css` | Tokens, layout e responsividade |
 
 ## Regras de dados
@@ -38,8 +39,9 @@ Rode typecheck, testes e build antes de concluir qualquer alteração.
 1. Nunca insira telefone, WhatsApp, e-mail, endereço, CNPJ, redes sociais ou documentos reais de clientes nos sites apresentados.
 2. Os links de demonstração e repositório ficam em `src/data/projects.ts`. Atualize lá, não no JSX.
 3. Use apenas URLs públicas que respondam sem autenticação. Não aponte para previews protegidos.
-4. O hub não coleta dados: não adicione formulário, analytics ou pixel sem revisar privacidade.
-5. Textos devem ser concretos. Evite promessa de resultado, número inventado e jargão de marketing.
+4. Antes de anunciar uma funcionalidade, revise o repositório público da demonstração. Mantenha avisos de envio simulado, armazenamento local ou acesso restrito em `demoNote` quando necessário.
+5. O hub não coleta dados: não adicione formulário, analytics ou pixel sem revisar privacidade.
+6. Textos devem ser concretos. Evite promessa de resultado, número inventado e jargão de marketing. Não apresente os projetos como clientes ou sistemas em produção.
 
 ## Convenções
 

@@ -1,24 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Project } from "@/data/projects";
-
-function ArrowUpRight() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      width="16"
-      height="16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M7 17 17 7" />
-      <path d="M8 7h9v9" />
-    </svg>
-  );
-}
+import { ArrowUpRight, CheckIcon } from "@/components/Icons";
 
 export function ProjectCard({ project }: { project: Project }) {
   const style = { "--accent": project.accent } as CSSProperties;
@@ -30,15 +12,17 @@ export function ProjectCard({ project }: { project: Project }) {
         href={project.demoUrl}
         target="_blank"
         rel="noreferrer"
-        aria-label={`Abrir demonstração de ${project.name}`}
+        aria-label={`Abrir demonstração de ${project.name}, com dados fictícios`}
       >
         <img
           src={project.image}
-          alt={`Tela inicial do site ${project.name}`}
+          alt={`Captura da tela inicial da demonstração ${project.name}`}
           loading="lazy"
+          decoding="async"
           width="960"
           height="600"
         />
+        <span className="project-screen-badge">Demonstração · dados fictícios</span>
       </a>
 
       <div className="project-top">
@@ -49,14 +33,28 @@ export function ProjectCard({ project }: { project: Project }) {
       <h3 className="project-name">{project.name}</h3>
       <p className="project-summary">{project.summary}</p>
 
-      <ul className="project-benefits" aria-label={`O que resolve em ${project.name}`}>
+      <div className="project-problem">
+        <span>Problema resolvido</span>
+        <p>{project.problem}</p>
+      </div>
+
+      <ul className="project-benefits" aria-label={`Funcionalidades de ${project.name}`}>
         {project.highlights.map((highlight) => (
-          <li key={highlight}>{highlight}</li>
+          <li key={highlight}>
+            <CheckIcon />
+            <span>{highlight}</span>
+          </li>
         ))}
       </ul>
 
+      {project.demoNote ? (
+        <p className="project-demo-note">
+          <strong>Nota da demonstração:</strong> {project.demoNote}
+        </p>
+      ) : null}
+
       <div className="project-tech">
-        <span className="project-tech-label">Tecnologia para quem é da área</span>
+        <span className="project-tech-label">Tecnologia da demonstração</span>
         <ul className="project-stack" aria-label={`Tecnologias de ${project.name}`}>
           {project.stack.map((item) => (
             <li key={item}>{item}</li>
@@ -71,7 +69,7 @@ export function ProjectCard({ project }: { project: Project }) {
           target="_blank"
           rel="noreferrer"
         >
-          Abrir demonstração
+          Experimentar projeto
           <ArrowUpRight />
         </a>
         <a
@@ -79,6 +77,7 @@ export function ProjectCard({ project }: { project: Project }) {
           href={project.repoUrl}
           target="_blank"
           rel="noreferrer"
+          aria-label={`Ver código de ${project.name} no GitHub`}
         >
           Código
         </a>
