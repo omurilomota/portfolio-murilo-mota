@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+﻿import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { projects } from "@/data/projects";
@@ -19,7 +19,7 @@ describe("normalize", () => {
 
 describe("filterProjects", () => {
   it("devolve todos os projetos sem filtro", () => {
-    expect(filterProjects(projects)).toHaveLength(18);
+    expect(filterProjects(projects)).toHaveLength(23);
   });
 
   it("filtra por segmento", () => {
@@ -28,7 +28,10 @@ describe("filterProjects", () => {
     expect(food.every((project) => project.segment === "Alimentação")).toBe(true);
 
     const institutional = filterProjects(projects, { segment: "Institucional" });
-    expect(institutional.map((project) => project.id)).toEqual(["paroquia-santo-antonio"]);
+    expect(institutional.map((project) => project.id)).toEqual([
+      "paroquia-santo-antonio",
+      "agd-centro-de-eventos",
+    ]);
   });
 
   it("busca pelo nome ignorando acentos", () => {
@@ -38,7 +41,7 @@ describe("filterProjects", () => {
 
   it("busca pela stack técnica", () => {
     const result = filterProjects(projects, { query: "postgresql" });
-    expect(result).toHaveLength(10);
+    expect(result).toHaveLength(12);
   });
 
   it("combina vários termos com E", () => {
@@ -70,7 +73,7 @@ describe("filterProjects", () => {
   });
 
   it("ignora busca em branco", () => {
-    expect(filterProjects(projects, { query: "   " })).toHaveLength(18);
+    expect(filterProjects(projects, { query: "   " })).toHaveLength(23);
   });
 });
 
@@ -85,11 +88,11 @@ describe("projects", () => {
 
 describe("countBySegment", () => {
   it("conta o total e cada segmento", () => {
-    expect(countBySegment(projects, "Todos")).toBe(18);
+    expect(countBySegment(projects, "Todos")).toBe(23);
     expect(countBySegment(projects, "Alimentação")).toBe(7);
-    expect(countBySegment(projects, "Comércio")).toBe(5);
-    expect(countBySegment(projects, "Serviços")).toBe(5);
-    expect(countBySegment(projects, "Institucional")).toBe(1);
+    expect(countBySegment(projects, "Comércio")).toBe(8);
+    expect(countBySegment(projects, "Serviços")).toBe(6);
+    expect(countBySegment(projects, "Institucional")).toBe(2);
   });
 });
 

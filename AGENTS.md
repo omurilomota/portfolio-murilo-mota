@@ -2,7 +2,7 @@
 
 ## Contexto
 
-Hub público que reúne dezesseis demonstrações de sites e sistemas para pequenos negócios. O hub é estático e não tem banco de dados. Os sites apresentados são demonstrações: contatos, documentos e dados de clientes são fictícios. Não trate nenhum deles como sistema de produção sem revisar autenticação, permissões, backups e LGPD.
+Hub público que reúne vinte e três demonstrações de sites e sistemas para pequenos negócios. O hub é estático e não tem banco de dados. Os sites apresentados são demonstrações: contatos, documentos e dados de clientes são fictícios. Não trate nenhum deles como sistema de produção sem revisar autenticação, permissões, backups e LGPD.
 
 ## Stack
 

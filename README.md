@@ -1,6 +1,6 @@
 # Portfólio Murilo Mota
 
-Hub público com dezoito demonstrações de sites e sistemas para pequenos negócios. Cada projeto tem uma dor concreta: ser encontrado, receber pedido, organizar agenda, acompanhar orçamento ou dar autonomia para a operação.
+Hub público com vinte e três demonstrações de sites e sistemas para pequenos negócios. Cada projeto tem uma dor concreta: ser encontrado, receber pedido, organizar agenda, acompanhar orçamento ou dar autonomia para a operação.
 
 [**Ver demonstração**](https://portfolio-murilo-mota.vercel.app) · React 19 · Vite 7 · TypeScript · Tailwind CSS 4
 
@@ -8,7 +8,7 @@ Hub público com dezoito demonstrações de sites e sistemas para pequenos negó
 
 ## O que tem
 
-- Grade com os 18 projetos, segmento, stack e destaques de cada solução.
+- Grade com os 23 projetos, segmento, stack e destaques de cada solução.
 - Cartão com print da tela inicial da demonstração; o que resolve para o cliente aparece antes da tecnologia, em bloco separado.
 - Busca por nome, segmento, tecnologia ou problema resolvido.
 - Filtro por segmento: alimentação, comércio, serviços e institucional.
@@ -37,6 +37,11 @@ Hub público com dezoito demonstrações de sites e sistemas para pequenos negó
 | ChicPets | Serviços | https://petshop-chic.vercel.app |
 | Ponto do Almoço | Alimentação | https://ponto-do-almoco.vercel.app |
 | AgroVale Rações | Comércio | https://agrovale-racoes.vercel.app |
+| Docigel Catalogo | Comércio | https://docigel-commercial-catalog-developm.vercel.app |
+| R&E Eletrica | Serviços | https://re-eletrica.vercel.app |
+| Sardemix B2B | Comércio | https://sardemix-b2b-ordering-platform.vercel.app |
+| AGD Centro de Eventos | Institucional | https://agd-centro-de-eventos.vercel.app |
+| Imobiliária Lua Sol | Comércio | https://premium-real-estate-website-demo.vercel.app |
 
 ## Comandos
 
@@ -54,7 +59,7 @@ npm run build
 
 | Caminho | Responsabilidade |
 | --- | --- |
-| `src/data/projects.ts` | Fonte única dos 18 projetos, links e textos |
+| `src/data/projects.ts` | Fonte única dos 23 projetos, links e textos |
 | `src/lib/filter.ts` | Busca, filtro por segmento e contagens |
 | `src/components/ProjectCard.tsx` | Cartão de projeto |
 | `src/App.tsx` | Página, hero, filtros e processo |
